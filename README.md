@@ -32,7 +32,7 @@
 11. **快捷键**：`Delete` 删除、`Ctrl+D` 复制、`Ctrl+Z` 撤销、`Ctrl+Shift+Z` 重做、`Esc` 取消选择。
 12. **导出**：`下载 PNG` 按画布尺寸 ×3 出图；`导出工程` 出 `watchface_config.xml`、`layout_watchface.xml`、`WatchFaceImpl.java`、渐变背景 drawable 和接入步骤。
 13. **打包 APK**：右上角「打包 APK」→ 选择 keystore、填别名和密码 → 生成完整 Gradle 工程 `.zip`（内置 `一键构建.bat`，会自动检测 Java；需要 JDK 17+，推荐 [Microsoft Build of OpenJDK 17](https://learn.microsoft.com/java/openjdk/download)，没装时会提示并打开下载页）（含签名配置、`watchface-dev-utils` 模块和素材）。密码按 Base32 + Base64 编码写进工程，构建时在本地解码；网页不上传任何文件。静态网页不能直接编译 APK，需要用 Android Studio 打开工程 Build。
-14. **主题 × 昼夜**：右上角分成两个独立控件——「Material / Miuix / Glass」主题（Miuix 来自 https://bmbxwbh.github.io/miuix-console/ 的 HyperOS 设计令牌；Glass 是 Liquid Glass 风格：WebGL 折射背景（波纹法线 + 色差）+ 毛玻璃面板 + 高光描边，reduced-motion 下静态显示）和「白天 / 黑夜」太阳月亮开关。两者自由组合（3 主题 × 2 模式），选择保存在本地。主题只作用于编辑界面，不影响表盘本身。
+14. **主题 × 昼夜**：右上角分成两个独立控件——「Material / Miuix」主题（Miuix 来自 https://bmbxwbh.github.io/miuix-console/ 的 HyperOS 设计令牌）和「白天 / 黑夜」太阳月亮开关。两者自由组合（2 主题 × 2 模式），选择保存在本地。主题只作用于编辑界面，不影响表盘本身。
 15. **启动器识别**：表盘必须和 Lunch 启动器共享 UID 才能被识别，所以打包默认用「Lunch 社区签名」（开源仓库里的公共 keystore，manifest 里带 `android:sharedUserId`）。用自己的 keystore 时不会写 sharedUserId，可能装得上但启动器看不到；遇到这种情况换回社区签名重新打包。
 
 ## 应用包名

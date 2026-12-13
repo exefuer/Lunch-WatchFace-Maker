@@ -6,7 +6,7 @@
   'use strict';
 
   const STORAGE_KEY = 'lunch-face-studio-v2';
-  const BUILD = '48';
+  const BUILD = '49';
 
   const WIDGETS = {
     time: { label: '时间', preview: '12:00', kind: 'text', size: 86, prefix: 'tv_time', x: 45, y: 116 },
@@ -1986,16 +1986,15 @@
 
   const THEME_KEY = 'lunch-face-theme';
   const MODE_KEY = 'lunch-face-mode';
-  const THEMES = ['material', 'miuix', 'glass'];
+  const THEMES = ['material', 'miuix'];
   const META_COLORS = {
     material: { light: '#FEF7FF', dark: '#141218' },
-    miuix: { light: '#FFFFFF', dark: '#161616' },
-    glass: { light: '#EEF2FF', dark: '#0B1020' }
+    miuix: { light: '#FFFFFF', dark: '#161616' }
   };
 
   function currentTheme() {
     const t = document.documentElement.getAttribute('data-theme');
-    return (t === 'miuix' || t === 'glass') ? t : 'material';
+    return t === 'miuix' ? 'miuix' : 'material';
   }
 
   function currentMode() {
@@ -2009,23 +2008,13 @@
     meta.setAttribute('content', pair[currentMode()] || pair.light);
   }
 
-  function syncGlassTheme() {
-    if (!window.LunchGlass) return;
-    if (currentTheme() === 'glass') {
-      window.LunchGlass.setDark(currentMode() === 'dark');
-      window.LunchGlass.start();
-    } else {
-      window.LunchGlass.stop();
-    }
-  }
   function applyTheme(id, persist) {
-    const theme = (id === 'miuix' || id === 'glass') ? id : 'material';
+    const theme = id === 'miuix' ? 'miuix' : 'material';
     document.documentElement.setAttribute('data-theme', theme);
     document.querySelectorAll('[data-theme-option]').forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-theme-option') === theme);
     });
     syncThemeMeta();
-    syncGlassTheme();
     if (persist) {
       try { localStorage.setItem(THEME_KEY, theme); } catch (err) { /* ignore */ }
     }
@@ -2040,7 +2029,6 @@
       btn.classList.toggle('is-dark', m === 'dark');
     }
     syncThemeMeta();
-    syncGlassTheme();
     if (persist) {
       try { localStorage.setItem(MODE_KEY, m); } catch (err) { /* ignore */ }
     }

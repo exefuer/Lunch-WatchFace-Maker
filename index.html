@@ -7,8 +7,8 @@
 <meta name="description" content="在浏览器里像 Figma 一样拖拽设计 Lunch 表盘，导出 PNG 与 Android 工程文件。">
 <meta name="theme-color" content="#FEF7FF">
 <link rel="icon" type="image/png" href="assets/ic_launcher.png">
-<script>try{var __s=localStorage.getItem('lunch-face-theme');var __t=(__s==='miuix'||__s==='glass')?__s:'material';var __m=localStorage.getItem('lunch-face-mode')==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',__t);document.documentElement.setAttribute('data-mode',__m);}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=48">
+<script>try{var __t=localStorage.getItem('lunch-face-theme')==='miuix'?'miuix':'material';var __m=localStorage.getItem('lunch-face-mode')==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',__t);document.documentElement.setAttribute('data-mode',__m);}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=49">
 </head>
 <body>
 <div class="app">
@@ -29,7 +29,6 @@
       <div class="theme-seg" id="theme-seg" role="group" aria-label="主题">
         <button type="button" data-theme-option="material">Material</button>
         <button type="button" data-theme-option="miuix">Miuix</button>
-        <button type="button" data-theme-option="glass" title="Liquid Glass">Glass</button>
       </div>
       <button class="daynight" id="btn-mode" type="button" role="switch" aria-checked="false" title="切换白天 / 黑夜">
         <span class="dn-stars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -298,12 +297,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/face.js?v=48"></script>
-<script src="js/codegen.js?v=48"></script>
-<script src="js/community.js?v=48"></script>
-<script src="js/wrapper.js?v=48"></script>
-<script src="js/apk.js?v=48"></script>
-<script src="js/glass.js?v=48"></script>
-<script src="js/app.js?v=48"></script>
+<script src="js/face.js?v=49"></script>
+<script src="js/codegen.js?v=49"></script>
+<script src="js/community.js?v=49"></script>
+<script src="js/wrapper.js?v=49"></script>
+<script src="js/apk.js?v=49"></script>
+<script src="js/app.js?v=49"></script>
 </body>
 </html>
