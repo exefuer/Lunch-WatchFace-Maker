@@ -6,7 +6,7 @@
   'use strict';
 
   const STORAGE_KEY = 'lunch-face-studio-v2';
-  const BUILD = '49';
+  const BUILD = '50';
 
   const WIDGETS = {
     time: { label: '时间', preview: '12:00', kind: 'text', size: 86, prefix: 'tv_time', x: 45, y: 116 },
@@ -1948,7 +1948,7 @@
         downloadBlob(blob, 'lunch-face-project.zip');
         status.textContent = '已生成 lunch-face-project.zip（' + Math.round(bytes.length / 1024) + ' KB）' +
           (signing === 'community' ? '，已用 Lunch 社区签名配置。' : '，用的是你自己的 keystore。') +
-          '用 Android Studio 打开工程 Build 即可。';
+          '解压后双击 build.bat，脚本会自动准备 JDK 21 和 Android SDK 并构建 APK。';
         toast('工程包已生成');
       } catch (err) {
         apkError('生成失败：' + (err && err.message ? err.message : err));

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FEF7FF">
 <link rel="icon" type="image/png" href="assets/ic_launcher.png">
 <script>try{var __t=localStorage.getItem('lunch-face-theme')==='miuix'?'miuix':'material';var __m=localStorage.getItem('lunch-face-mode')==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',__t);document.documentElement.setAttribute('data-mode',__m);}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=49">
+<link rel="stylesheet" href="css/style.css?v=50">
 </head>
 <body>
 <div class="app">
@@ -219,7 +219,7 @@
         <b>本项目开源、纯本地运行</b>
         <span>页面不会上传任何文件；keystore 和密码只在本机浏览器内存里处理，关掉页面就没了。</span>
         <span>密码写入工程时会先做 <b>Base32</b> 编码、再 <b>Base64</b> 编码；构建时由 Gradle 在本地解码。注意：这只是混淆，不是加密。</span>
-        <span class="apk-warn">静态网页不能直接调用 aapt2 / d8 / apksigner，所以这里生成完整工程（含签名配置），在 Android Studio 或本地 Gradle 一键出 APK。</span>
+        <span class="apk-warn">静态网页不能直接调用 aapt2 / d8 / apksigner，所以这里生成完整工程（含签名配置）。解压后双击 build.bat 会自动准备 JDK 21 和 Android SDK，再在本机构建 APK；不需要 Android Studio、管理员权限或手动配环境变量。</span>
       </div>
       <div class="apk-sign">
         <label class="radio-line"><input type="radio" name="apk-sign" value="community" checked> 用 Lunch 社区签名（推荐，lunch和timelauncher才认）</label>
@@ -237,7 +237,7 @@
         <label class="apk-field"><span>版本号</span><input class="text-input" type="number" id="apk-version-code" value="1" min="1"></label>
       </div>
       <p class="apk-status" id="apk-status"></p>
-      <p class="apk-hint">构建需要 JDK 17+；推荐 <a href="https://learn.microsoft.com/java/openjdk/download" target="_blank" rel="noreferrer">Microsoft Build of OpenJDK 17</a>。一键构建.bat 会自动检测 Java，没装会提示并打开下载页。</p>
+      <p class="apk-hint">解压后双击 build.bat（或旧名字「一键构建.bat」）即可。首次构建会自动把 <b>JDK 21</b> 和 <b>Android SDK</b> 下载到工程目录（约几百 MB，仅首次），全程静默、不打开浏览器、不需要管理员权限；之后会直接复用。需要 <b>JDK 21+</b>，检测系统已有 Java 时如果版本足够也会直接复用。下载源可在 build.bat 顶部改成国内镜像。</p>
     </div>
     <div class="apk-foot">
       <button class="btn btn-ghost" type="button" data-apk-close>取消</button>
@@ -297,11 +297,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/face.js?v=49"></script>
-<script src="js/codegen.js?v=49"></script>
-<script src="js/community.js?v=49"></script>
-<script src="js/wrapper.js?v=49"></script>
-<script src="js/apk.js?v=49"></script>
-<script src="js/app.js?v=49"></script>
+<script src="js/face.js?v=50"></script>
+<script src="js/codegen.js?v=50"></script>
+<script src="js/community.js?v=50"></script>
+<script src="js/wrapper.js?v=50"></script>
+<script src="js/apk.js?v=50"></script>
+<script src="js/app.js?v=50"></script>
 </body>
 </html>
